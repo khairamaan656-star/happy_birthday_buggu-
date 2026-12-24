@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Mera Baachaa ❤️</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+            background: linear-gradient(
+                135deg,
+                #fff0f5,
+                #f9c9d9,
+                #f5dff0,
+                #fff4ed
+            );
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 25px;
+            position: relative;
+            z-index: 2;
+            animation: appear 2s ease;
+        }
+
+        .small-title {
+            color: #a34c6b;
+            font-size: 15px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(38px, 7vw, 70px);
+            color: #963c60;
+            margin-bottom: 18px;
+            text-shadow: 0 5px 15px #e9a4bd;
+        }
+
+        .subtitle {
+            max-width: 600px;
+            margin: auto;
+            color: #754254;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .gift {
+            font-size: 105px;
+            margin: 25px 0;
+            display: inline-block;
+            animation: giftMove 2s infinite ease-in-out;
+            filter: drop-shadow(0 15px 15px #b44b7040);
+        }
+
+        .open-btn {
+            margin-top: 35px;
+            padding: 16px 35px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #d85f83, #a63b62);
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px #c45c7d65;
+            transition: .3s;
+        }
+
+        .open-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 30px #a63b6280;
+        }
+
+        .bottom-text {
+            margin-top: 25px;
+            color: #a34c6b;
+            font-size: 15px;
+        }
+
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            border: 1px solid #e8a8bd;
+            background: #ffffffa8;
+            padding: 11px 18px;
+            border-radius: 30px;
+            color: #963c60;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -30px;
+            color: #d85f83;
+            font-size: 22px;
+            animation: floatHeart 9s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: .8;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes giftMove {
+            0%, 100% {
+                transform: translateY(0) rotate(-3deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(3deg);
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .subtitle {
+                font-size: 15px;
+            }
+            .gift {
+                font-size: 80px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="bgMusic" autoplay loop preload="auto">
+        <source src="./kuz saal.mpeg" type="audio/mpeg">
+    </audio>
+
+    <!-- MUSIC TOGGLE -->
+    <button class="music-btn" onclick="toggleMusic()" id="musicButton">
+        ♫ Music OFF
+    </button>
+
+    <!-- FLOATING HEARTS -->
+    <div id="hearts"></div>
+
+    <!-- WELCOME CONTENT -->
+    <section class="welcome">
+
+        <p class="small-title">
+            A little world, made only for you
+        </p>
+
+        <div class="gift">
+            🎁
+        </div>
+
+        <h1>
+            Hey, Mera Baachaa… ❤️
+        </h1>
+
+        <p class="subtitle">
+            I made something special for you.
+            Something filled with all the love I sometimes
+            cannot express in words.
+            <br>
+            click on the page too jnnu ik song v aa is page te jo ki click to start hoyu oh v sunyoo eh sab bhott pyr nl bnyaa har ik song har ik note chh bhott pyr aa thode lyi bugguu🥹♥️
+        </p>
+    
+        <button class="open-btn" onclick="openHeart()">
+            Open My Heart ❤️
+        </button>
+
+        <p class="bottom-text">
+            A little world, made only for you. ♡
+            <br>
+            sab to phela sooo sorry bs hor gussa na reho mera too bs kro hun yrr 
+            <br>
+            eh dekhn too badd at least thode face te smile aayu te please is to badd gall kr leoo shonee
+            <br>
+            i miss uhh soo muchh and i love uhh soo muchh toooo＞︿＜ ♥️
+            <br>
+            please sari dekheo te hope thonu pasand ayu.........
+            
+        </p>
+
+    </section>
+
+    <script>
+
+        // OPEN NEXT PAGE
+        function openHeart() {
+
+            document.body.style.transition = "opacity 1s";
+            document.body.style.opacity = "0";
+
+            setTimeout(function() {
+                window.location.href = "count.html";
+            }, 1000);
+
+        }
+
+
+       // BACKGROUND MUSIC
+const music = document.getElementById("bgMusic");
+const button = document.getElementById("musicButton");
+
+const START_TIME = 62;
+
+let musicEnabled = true;
+let startPositionSet = false;
+
+// Set song starting position
+music.addEventListener("loadedmetadata", function() {
+    if (!startPositionSet) {
+        music.currentTime = START_TIME;
+        startPositionSet = true;
+    }
+});
+
+// Update music button
+function updateMusicButton() {
+    button.innerHTML = music.paused
+        ? "♫ Music OFF"
+        : "♫ Music ON";
+}
+
+// Start music
+async function startMusic() {
+    try {
+        if (music.readyState >= 1 && !startPositionSet) {
+            music.currentTime = START_TIME;
+            startPositionSet = true;
+        }
+
+        await music.play();
+
+        updateMusicButton();
+
+    } catch (error) {
+        button.innerHTML = "♫ Tap to Play";
+    }
+}
+
+// Music ON/OFF
+async function toggleMusic() {
+
+    if (music.paused) {
+
+        musicEnabled = true;
+
+        try {
+            await music.play();
+            updateMusicButton();
+        } catch (error) {
+            button.innerHTML = "♫ Tap to Play";
+        }
+
+    } else {
+
+        musicEnabled = false;
+        music.pause();
+        updateMusicButton();
+
+    }
+}
+
+// Try autoplay when page opens
+window.addEventListener("load", function() {
+    startMusic();
+});
+
+// Try again after the first user interaction
+document.addEventListener("click", function startAfterClick() {
+
+    if (musicEnabled && music.paused) {
+        startMusic();
+    }
+
+}, { once: true });
+
+
+        // FLOATING HEARTS GENERATOR
+        function createHeart() {
+
+            const heart = document.createElement("div");
+
+            heart.className = "heart";
+
+            heart.innerHTML = ["❤️", "♡", "💗", "💕"][
+                Math.floor(Math.random() * 4)
+            ];
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.animationDuration =
+                (5 + Math.random() * 6) + "s";
+
+            heart.style.fontSize =
+                (15 + Math.random() * 20) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 11000);
+
+        }
+
+        setInterval(createHeart, 500);
+
+    </script>
+
+</body>
+</html>

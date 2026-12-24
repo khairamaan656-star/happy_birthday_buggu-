@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Little Love Story ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(
+                135deg,
+                #fff3f6,
+                #f8d5e1,
+                #f4e7f5,
+                #fff6ef
+            );
+
+            color: #713b50;
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* MUSIC BUTTON */
+
+        .music-btn {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 100;
+            padding: 11px 18px;
+            border-radius: 30px;
+            border: 1px solid #edb7c9;
+            background: #ffffffd9;
+            color: #963c60;
+            cursor: pointer;
+        }
+
+        /* MAIN INTRO */
+
+        .intro {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .intro-content {
+            max-width: 850px;
+            animation: fadeUp 1.5s ease;
+        }
+
+        .tag {
+            color: #b45b79;
+            letter-spacing: 4px;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 7vw, 75px);
+            color: #963c60;
+            margin: 25px 0;
+        }
+
+        .script {
+            font-family: 'Parisienne', cursive;
+            color: #cf6688;
+            font-size: clamp(30px, 5vw, 48px);
+        }
+
+        .intro-text {
+            max-width: 650px;
+            margin: auto;
+            font-size: 17px;
+            line-height: 1.9;
+            color: #825568;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 40px;
+            background: linear-gradient(45deg, #dc7294, #aa4569);
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px #b45b7940;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .secondary {
+            background: white;
+            color: #963c60;
+            border: 1px solid #e8b4c6;
+        }
+
+        /* SECTION */
+
+        .section {
+            padding: 75px 20px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: #963c60;
+            font-size: clamp(30px, 5vw, 48px);
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+            color: #825568;
+        }
+
+        /* TIMELINE */
+
+        .timeline {
+            max-width: 850px;
+            margin: 55px auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 24px;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: linear-gradient(
+                #e38ba8,
+                #c76b90,
+                #e8b9cc
+            );
+        }
+
+        .memory {
+            position: relative;
+            margin-bottom: 35px;
+            text-align: left;
+            padding: 28px 28px 28px 65px;
+            background: #ffffffbd;
+            border: 1px solid #f1cbd8;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px #9d557018;
+            animation: fadeUp 1s ease;
+        }
+
+        .memory::before {
+            content: "♡";
+            position: absolute;
+            left: 7px;
+            top: 25px;
+            width: 36px;
+            height: 36px;
+            background: #ffe3ec;
+            border-radius: 50%;
+            color: #c45b7e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .memory h3 {
+            font-family: 'Playfair Display', serif;
+            color: #a34668;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .memory p {
+            line-height: 1.8;
+            color: #805466;
+        }
+
+        .memory-date {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #c46b89;
+            margin-bottom: 10px;
+        }
+
+        /* PHOTO GALLERY */
+
+        .gallery {
+            max-width: 1100px;
+            margin: 45px auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            padding: 10px;
+        }
+
+        .photo-card {
+            padding: 15px;
+            background: #fffdfc;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px #9d557022;
+            transition: .4s;
+        }
+
+        .photo-card:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .photo-card:nth-child(odd) {
+            transform: rotate(-2deg);
+        }
+
+        .photo-card:hover {
+            transform: rotate(0) scale(1.04);
+        }
+
+        .photo-card img {
+            display: block;
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 9px;
+            background: #f7dce6;
+        }
+
+        .photo-open {
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: zoom-in;
+        }
+
+        .photo-viewer {
+            position: fixed;
+            max-width: 95vw;
+            max-height: 95vh;
+            margin: auto;
+            padding: 44px 12px 12px;
+            border: 0;
+            border-radius: 12px;
+            background: #fffdfc;
+        }
+
+        .photo-viewer::backdrop {
+            background: #24151dcc;
+        }
+
+        .photo-viewer img {
+            display: block;
+            max-width: calc(95vw - 24px);
+            max-height: calc(90vh - 56px);
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .photo-viewer-close {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            border: 0;
+            background: none;
+            color: #963c60;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .photo-card p {
+            padding: 17px 5px 5px;
+            font-family: 'Parisienne', cursive;
+            font-size: 25px;
+            color: #a34668;
+        }
+
+        /* FINAL MESSAGE */
+
+        .final-memory {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 45px 25px;
+            border-radius: 30px;
+            background: #ffffffb9;
+            box-shadow: 0 15px 40px #9d55701e;
+        }
+
+        .final-memory p {
+            line-height: 2;
+            font-size: 17px;
+        }
+
+        /* HEARTS */
+
+        .floating-heart {
+            position: fixed;
+            bottom: -30px;
+            color: #d85f83;
+            pointer-events: none;
+            animation: floatUp linear forwards;
+            z-index: -1;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 650px) {
+
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .photo-card img {
+                height: 250px;
+            }
+
+            .timeline::before {
+                left: 17px;
+            }
+
+            .memory {
+                padding: 22px 18px 22px 50px;
+            }
+
+            .memory::before {
+                left: 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" autoplay loop preload="auto">
+    <source src="./can't stay mad.mpeg" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicButton" onclick="toggleMusic()">
+    ♫ Music OFF
+</button>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro">
+
+        <div class="intro-content">
+
+            <p class="tag">
+                A story written by two hearts
+            </p>
+
+            <p class="script">
+                Once upon a time...
+            </p>
+
+            <h1>
+                Our Little Love Story ❤️
+            </h1>
+
+            <p class="intro-text">
+
+                apni story start hoyi se snap te ajnbiya vagu ,
+
+               te menu ni pta se oh gallan eniya special ban jn geya mera lyi.
+
+                And somehow, you became one of
+                my favourite parts of life.
+
+            </p>
+
+            <a href="#memories" class="btn">
+                Begin Our Story ♡
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- STORY TIMELINE -->
+
+    <section class="section" id="memories">
+
+        <p class="tag">Every moment has a place in my heart</p>
+
+        <h2 class="section-title">
+            How Our Story Began...
+        </h2>
+
+        <p class="section-description">
+
+            Mera Baachaa, these are little chapters
+            of a story that means so much to me.
+
+        </p>
+
+
+        <div class="timeline">
+
+            <!-- MEMORY 1 -->
+
+            <div class="memory">
+
+                <div class="memory-date">
+                    THE BEGINNING
+                </div>
+
+                <h3>
+                    A Little Snapchat Notification 💌
+                </h3>
+
+                <p>
+                    ki pta se 14 september mera lucky day ban jayu,
+
+                    meri life ch ik eve da insaan aayu jinu khon to ena daru me
+                     menu ni pta se oh meri kde na bhuln ali yaad bn jayu,
+
+                   te oh starting day best days se meri life de jinu me kdde ni bhulna chodi me,
+                   kyuki oh mera lyi hamesha special rehn ge.
+                </p>
+
+            </div>
+
+
+            <!-- MEMORY 2 -->
+
+            <div class="memory">
+
+                <div class="memory-date">
+                    14 SEPTEMBER ❤️
+                </div>
+
+                <h3>
+                    The Day You Proposed
+                </h3>
+
+                <p>
+                    Then came 14 September.
+
+                    The day you asked me a question
+                    that made our little story even more
+                    special.
+
+                    te yaad aa me thode lyi ik choti je site bniye se jawab den lyi,
+                    kyuki tusi special ho menu te oh gallan yaad kr kr ajj v bhot khushi hundi aa ,
+
+                    kyuki odo tusi se mera kol mera bn k.
+                </p>
+
+            </div>
+
+
+            <!-- MEMORY 3 -->
+
+            <div class="memory">
+
+                <div class="memory-date">
+                    OUR LITTLE WORLD
+                </div>
+
+                <h3>
+                    Those Late-Night Conversations 🌙
+                </h3>
+
+                <p>
+                    Our conversations became something
+                    I started looking forward to.
+
+                    ratt de 2-3 vajje tak gallan krna, oh gallan menu hamesha yaad rehngi,
+
+                    the oh gallan menu hamesha yaad rehngiya, te me choni aa appaa agge v evi rheyaa  ,
+
+                    ajj v sochdi aa apne supne te rabb nu kehni aa kash oh pure ho jn hun tusi bhar chl jna but apne ch kde kuch change ni honnaa promise bs tusi mera bn k reho jassar saab. te eh gll yaad rekho thode ali thoda wait kr rhia.....
+                </p>
+
+            </div>
+
+
+            <!-- MEMORY 4 -->
+
+            <div class="memory">
+
+                <div class="memory-date">
+                    MY FAVOURITE FEELING
+                </div>
+
+                <h3>
+                    You Became Special ❤️
+                </h3>
+
+                <p>
+                    kdo ena khaas bn ge schi ni pta kiva te kdo,
+                    bhot pyar aa thode nl is ch koi shak ni,
+                    pr ik dr rehda v tusi mera to dur na chljo jdo tusi gll ni krde ya no. block krde ho sooh lgee waheguru ji di 
+                    jann nikln ali ho jndi aa kuch ni smj aunda ki kra bs ik tusi chide ho mndi aa bhor tag krdi aa pr schi yr 
+                    ni sarda bs bhr ja k v bhulyo na menu bs ik vr gll kr leya kroo bhot aa menu bs mera gurveer chida jo kehda se me odi aa te oh sirf mera.....
+
+                </p>
+
+            </div>
+
+
+            <!-- MEMORY 5 -->
+
+            <div class="memory">
+
+                <div class="memory-date">
+                    THE STORY CONTINUES
+                </div>
+
+                <h3>
+                    More Memories To Come ♾️
+                </h3>
+
+                <p>
+                    Our story is still being written.
+
+                    bs eh choni aa apne ch kde kuch chnge na hove ik duje nu hamesha support kryea te bhot pyar kryea te rabb di kripa hamesha thode te bni rhe,
+                    koi hova thode nl ya na hova always remember me hamesha thode nl aa mera baachhe te thoda wait kr rhi aa no matter kina time krna pve bs gll na bnd kryoo plss...
+                    i love uhh forever shonee.......
+                    I hope we keep choosing kindness,
+                    understanding and happiness
+                    along the way.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PHOTO GALLERY -->
+
+    <section class="section">
+
+        <p class="tag">Little pieces of us</p>
+
+        <h2 class="section-title">
+            Our Beautiful Memories 📸
+        </h2>
+
+        <p class="section-description">
+
+            Every photograph holds a little story.
+            Click a picture to see it in full size.
+
+        </p>
+
+
+        <div class="gallery">
+
+            <div class="photo-card">
+
+                <button class="photo-open" type="button" aria-label="View our first memory full size">
+                    <img src="./photo7.jpeg"
+                         alt="Our first memory">
+                </button>
+
+                <p>
+                    My favourite day ❤️
+                </p>
+
+            </div>
+
+
+            <div class="photo-card">
+
+                <button class="photo-open" type="button" aria-label="View our special memory full size">
+                    <img src="./photo3.jpeg"
+                         alt="Our special memory">
+                </button>
+
+                <p>
+                    A moment uhh need ♡
+                </p>
+
+            </div>
+
+
+            <div class="photo-card">
+
+                <button class="photo-open" type="button" aria-label="View our beautiful memory full size">
+                    <img src="./photo 1.jpeg"
+                         alt="Our beautiful memory">
+                </button>
+
+                <p>
+                    Just us, being us 💗
+                </p>
+
+            </div>
+
+
+            <div class="photo-card">
+
+                <button class="photo-open" type="button" aria-label="View our lovely memory full size">
+                    <img src="./photo6.jpeg"
+                         alt="Our lovely memory">
+                </button>
+
+                <p>
+                    More memories to come ✨
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <dialog class="photo-viewer" id="photoViewer" aria-label="Full-size photo">
+        <button class="photo-viewer-close" type="button" aria-label="Close photo">×</button>
+        <img id="photoViewerImage" alt="">
+    </dialog>
+
+
+    <!-- FINAL MESSAGE -->
+
+    <section class="section">
+
+        <div class="final-memory">
+
+            <p class="script">
+                To my favourite person...
+            </p>
+
+            <h2 class="section-title">
+                This Is Only The Beginning ❤️
+            </h2>
+
+            <p>
+
+                Mera Baachaa,
+
+               menu ni pta kall ch ki hona but me bs ik chij choni aa ki tusi hamesha khush raho,
+               te menu hamesha yaad rakho.
+
+                Thank you for being a beautiful
+                part of my story.
+
+               je tusi khush ho ta kaffi aa mera lyi, te me hamesha rabb da shukar krdi aa k tusi meri life ch aaye ,
+               te mera dill ch jo thode lyi aa oh kde chnge ni hoya ......
+
+                <br><br>
+
+                Our story is my favourite
+                little chapter. ❤️
+
+            </p>
+
+            <a href="video.html" class="btn">
+                Read My Heartfelt Letter 💌
+            </a>
+
+        </div>
+
+    </section>
+
+    <script>
+        const photoViewer = document.getElementById("photoViewer");
+        const photoViewerImage = document.getElementById("photoViewerImage");
+
+        document.querySelectorAll(".photo-open").forEach((button) => {
+            button.addEventListener("click", () => {
+                const image = button.querySelector("img");
+                photoViewerImage.src = image.src;
+                photoViewerImage.alt = image.alt;
+                photoViewer.showModal();
+            });
+        });
+
+        document.querySelector(".photo-viewer-close").addEventListener("click", () => {
+            photoViewer.close();
+        });
+
+        photoViewer.addEventListener("click", (event) => {
+            if (event.target === photoViewer) {
+                photoViewer.close();
+            }
+        });
+       
+// BACKGROUND MUSIC
+
+const music = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicButton");
+
+const START_TIME = 49;
+let seekReady = false;
+
+function seekToStart() {
+    if (seekReady) return;
+
+    if (Number.isFinite(music.duration) && music.duration > START_TIME) {
+        music.currentTime = START_TIME;
+        seekReady = true;
+    }
+}
+
+music.addEventListener("loadedmetadata", seekToStart);
+music.addEventListener("canplay", seekToStart);
+
+async function startMusic() {
+    try {
+        if (music.readyState < 1) {
+            music.load();
+
+            await new Promise((resolve, reject) => {
+                music.addEventListener("loadedmetadata", resolve, { once: true });
+                music.addEventListener("error", reject, { once: true });
+            });
+        }
+
+        seekToStart();
+        await music.play();
+        musicButton.textContent = "♫ Music ON";
+
+    } catch (error) {
+        musicButton.textContent = "♫ Tap to Play";
+    }
+}
+
+async function toggleMusic() {
+    if (!music.paused) {
+        music.pause();
+        musicButton.textContent = "♫ Music OFF";
+        return;
+    }
+
+    try {
+        if (music.readyState < 1) {
+            await new Promise((resolve, reject) => {
+                music.addEventListener("loadedmetadata", resolve, { once: true });
+                music.addEventListener("error", reject, { once: true });
+                music.load();
+            });
+        }
+
+        seekToStart();
+        await music.play();
+        musicButton.textContent = "♫ Music ON";
+
+    } catch (error) {
+        musicButton.textContent = "♫ Tap to Play";
+    }
+}
+
+window.addEventListener("load", startMusic);
+
+music.addEventListener("play", () => {
+    musicButton.textContent = "♫ Music ON";
+});
+
+music.addEventListener("pause", () => {
+    musicButton.textContent = "♫ Music OFF";
+});
+
+    </script>
+
+</body>
+</html>

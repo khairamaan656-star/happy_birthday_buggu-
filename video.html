@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Surprise For My Baachaa ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe0eb, #fff3e9, #f3d9ed);
+    color: #74394f;
+    text-align: center;
+    padding: 30px 15px 60px;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding-top: 45px;
+    position: relative;
+    z-index: 2;
+}
+
+.small-title {
+    color: #a34c6b;
+    letter-spacing: 4px;
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(42px, 8vw, 72px);
+    color: #a33d68;
+    margin-bottom: 20px;
+}
+
+.message {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.9;
+    font-size: 15px;
+    color: #805466;
+}
+
+.heart {
+    font-size: 65px;
+    margin: 25px 0;
+    animation: heartbeat 1.5s infinite;
+}
+
+button, .next-button {
+    display: inline-block;
+    border: none;
+    border-radius: 35px;
+    padding: 14px 28px;
+    margin: 20px 8px;
+    background: linear-gradient(45deg, #d85f83, #a63b62);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 8px 25px #b64e7350;
+    transition: .3s;
+}
+
+button:hover, .next-button:hover {
+    transform: translateY(-3px);
+}
+
+#videoSection {
+    display: none;
+    margin: 35px auto;
+    animation: appear 1.2s ease;
+}
+
+#videoSection.show {
+    display: block;
+}
+
+.video-frame {
+    padding: 12px;
+    background: #fffaf5;
+    border: 2px solid #edc5d3;
+    border-radius: 22px;
+    box-shadow: 0 15px 40px #a64c7030;
+    max-width: 750px;
+    margin: auto;
+}
+
+video {
+    display: block;
+    width: 100%;
+    max-height: 75vh;
+    background: #24151d;
+    border-radius: 13px;
+    object-fit: contain;
+}
+
+.video-caption {
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px;
+    color: #a33d68;
+    margin: 20px 0;
+}
+
+#videoStatus {
+    font-size: 13px;
+    color: #89566d;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+#nextSection {
+    display: none;
+    margin-top: 35px;
+    animation: appear 1s ease;
+}
+
+#nextSection.show {
+    display: block;
+}
+
+#nextSection h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #a33d68;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    color: #d85f83;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding-top: 35px;
+    }
+
+    .message {
+        font-size: 14px;
+    }
+
+    .video-caption {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <p class="small-title">A little surprise from my heart</p>
+
+    <h1>Wait, Mera Baachaa... ❤️</h1>
+
+    <div class="heart">💌</div>
+
+    <p class="message" id="introMessage">
+        You have seen our little memories and our story.
+        But there is one more thing I wanted to share with you.
+
+        <br><br>
+
+        I made something special.
+        So take a little moment, sit back and open your surprise.
+
+        <br><br>
+
+        This one is just for you. 🥹❤️
+    </p>
+
+    <button id="openButton" onclick="openSurprise()">
+        Open Your Surprise 🎬❤️
+    </button>
+
+    <section id="videoSection">
+
+        <h2 class="video-caption">
+            A Little Video, Filled With Love ❤️
+        </h2>
+
+        <div class="video-frame">
+
+            <video
+                id="surpriseVideo"
+                controls
+                playsinline
+                preload="metadata"
+            >
+                <source
+                    src="./suprise video.mp4"
+                    type="video/mp4"
+                >
+
+                Your browser does not support video playback.
+            </video>
+
+        </div>
+
+        <p id="videoStatus">
+            Your special video is ready. Enjoy every moment. 💗
+        </p>
+
+    </section>
+
+    <section id="nextSection">
+
+        <h2>And My Story Isn't Over Yet... 💗</h2>
+
+        <p class="message">
+            I have written a few more things for you.
+            There are feelings that I want you to read
+            straight from my heart.
+        </p>
+
+        <a href="letter.html" class="next-button">
+            Read My Heartfelt Letter 💌
+        </a>
+
+    </section>
+
+</div>
+
+<script>
+
+const video = document.getElementById("surpriseVideo");
+const videoSection = document.getElementById("videoSection");
+const nextSection = document.getElementById("nextSection");
+const openButton = document.getElementById("openButton");
+const videoStatus = document.getElementById("videoStatus");
+
+function openSurprise() {
+
+    videoSection.classList.add("show");
+
+    openButton.style.display = "none";
+
+    document.getElementById("introMessage").style.display = "none";
+
+    videoSection.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    video.play().then(() => {
+        videoStatus.innerText =
+            "Playing your special surprise... ❤️";
+    }).catch(() => {
+        videoStatus.innerText =
+            "Tap the play button on the video to start your surprise. ❤️";
+    });
+
+}
+
+// Show the letter button after the video finishes.
+video.addEventListener("ended", () => {
+
+    nextSection.classList.add("show");
+
+    videoStatus.innerText =
+        "I hope this little surprise made you smile. ❤️";
+
+    nextSection.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+});
+
+// Floating hearts
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+
+    heart.innerHTML = ["❤️", "♡", "💕", "💗"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>

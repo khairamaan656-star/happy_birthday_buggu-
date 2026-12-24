@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 Reasons I Love You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe0eb, #fff4e9, #f5d9e8);
+    color: #74394f;
+    text-align: center;
+    padding: 30px 15px 60px;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(40px, 7vw, 62px);
+    color: #a33d68;
+    margin: 35px 0 10px;
+}
+
+.subtitle {
+    font-size: 14px;
+    margin-bottom: 35px;
+    color: #89566d;
+}
+
+.music-button {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+    background: #ffffffdd;
+    color: #a33d68;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+
+.grid {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    height: 190px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.front, .back {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    backface-visibility: hidden;
+    box-shadow: 0 10px 25px #a64c7020;
+}
+
+.front {
+    background: linear-gradient(145deg, #f6b7cc, #e995b4);
+    color: white;
+    border: 2px solid #ffffffaa;
+}
+
+.front .number {
+    font-family: 'Dancing Script', cursive;
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+.front p {
+    font-size: 14px;
+}
+
+.back {
+    background: #fffaf3;
+    color: #8b4260;
+    transform: rotateY(180deg);
+    border: 2px solid #edc5d3;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.back .emoji {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.progress {
+    margin: 25px auto;
+    font-size: 13px;
+    color: #995a75;
+}
+
+.final-message {
+    display: none;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 30px 20px;
+    background: #fffaf3;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px #a64c7020;
+    animation: appear 1s ease;
+}
+
+.final-message.show {
+    display: block;
+}
+
+.final-message h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 38px;
+    color: #a33d68;
+    margin-bottom: 15px;
+}
+
+.final-message p {
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+button.next {
+    display: none;
+    margin: 25px auto 0;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #b94f79;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button.next.show {
+    display: block;
+}
+
+button.next:hover {
+    background: #913658;
+    transform: translateY(-3px);
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp 7s linear forwards;
+    z-index: -1;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+        max-width: 390px;
+    }
+
+    .card {
+        height: 175px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop preload="auto">
+    <source src="./tere te tere te.mpeg" type="audio/mpeg">
+</audio>
+
+<button class="music-button" onclick="toggleMusic()" id="musicBtn">
+    🎵 Play Music
+</button>
+
+<h1>10 Reasons I Love You ❤️</h1>
+
+<p class="subtitle">
+    My Baachaa, tap every little heart to discover what's inside...
+</p>
+
+<div class="grid" id="cardGrid">
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">01 ❤️</div>
+                <p>Reason Number One</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">🥹</div>
+                tusii bhottt bhottt special personnn ho meri life ch mera shonnee jee🥹.
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">02 💕</div>
+                <p>Your Beautiful Heart</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">❤️</div>
+                I love the way you love me and talk to me when ever i cry like baby infront of uhh.
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">03 🌙</div>
+                <p>Our Late-Night Talks</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">🌙</div>
+                I love those dreams about our future together te ha i miss apni late night talks so much hope jaldi hi phela vrge hoja ge appa♥️.
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">04 🫶</div>
+                <p>Your Understanding</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">🫶</div>
+                I love the way you understand me and make me smile doesn't matter what happens miss uhh🥹.
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">05 💗</div>
+                <p>Your Smile</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">😊</div>
+                Your smile makes everything better thonu dekh ke hi mera mood bhot vadia ho jnda kde dur na hoyu nhi meri face to v smile chlju🥺.
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">06 🥰</div>
+                <p>Our Little Memories</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">📸</div>
+                best moments jdo v tusi mera nl gl krde se , meri gll mnde se , meri bkvass sunde se te khud v bhot bhordee se miss those days jnnu🥹 .
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">07 💌</div>
+                <p>Your Voice</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">🎧</div>
+                pta ni kyu pr thode awaj sun k bhot sukoon milda te oh me har roj choni aa thode nl ik vr gall kr ke hi sara din bhot vadia jnda uh are my lucky charm for sure🔐.
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">08 🌷</div>
+                <p>Our Future Dreams</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">✨</div>
+                roj rabb to thonu mngdi aa te eh v ki apni supnee pure ho jnn te ho jnn ge oh v bs mera sath na chdee plss schi jattii marii firde aa thode te shyd mera jatt di v iko ik me hi pasnd hoyu🪬.
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">09 💞</div>
+                <p>You Make Me Laugh</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">😂</div>
+                thodi awaj, thode smile, thodi pic, thoda hona kaffi aa mera lyi smile krn lyii miss uhh bugguu🥺.
+            </div>
+        </div>
+    </div>
+
+    <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+            <div class="front">
+                <div class="number">10 ♾️</div>
+                <p>Simply Because You're You</p>
+                <p>Tap to reveal ✨</p>
+            </div>
+            <div class="back">
+                <div class="emoji">♾️</div>
+                Te now i am all yours jnnu i always choose uhh alwayss waiting for uhh to be mine.
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="progress" id="progress">
+    0 out of 10 reasons discovered ❤️
+</div>
+
+<div class="final-message" id="finalMessage">
+    <h2>And One More Thing... ❤️</h2>
+
+    <p>
+       Eh ta bs 10 reason ne putt but eh kaffi nhi mera shone nu decribe krn lyi kyuki tusi bhot speacial ho mera lyi tahi mera dil ch bs ik hi insaan aa GURVEER JASSAR jo hamesha rhu thonu v dil ch do hi insaan rkhna allowed ne te oh ne phela MUMMA te dusra MAANINDER KHAIRA i always need uhh by my side jnnuu🥹♥️
+       <br>
+       ik chij kde chnge ni hoyu no matter ki hunda aa oh aa ki tusi meri life ch ho te me hamesha rhu thode nl🔐
+       <br>
+       MAANINDER KHAIRA IS ALL YOURS GURVEER JASSAR i always love uhh putt🥹♥️ 
+        <br><br>
+
+        Thank you for being part of my story, my Baachaa.
+        I hope your birthday brings you as much happiness as you bring
+        into my life.
+
+        <br><br>
+
+        Keep smiling, keep dreaming, and never forget how special you are. ❤️
+    </p>
+</div>
+
+<button class="next" id="nextBtn" onclick="location.href='cake.html'">
+    One More Surprise 🎙️ →
+</button>
+
+<script>
+let discovered = 0;
+
+function flipCard(card) {
+
+    if (card.classList.contains("flipped")) {
+        return;
+    }
+
+    card.classList.add("flipped");
+    discovered++;
+
+    document.getElementById("progress").innerText =
+        discovered + " out of 10 reasons discovered ❤️";
+
+    if (discovered === 10) {
+        setTimeout(() => {
+            document.getElementById("finalMessage").classList.add("show");
+            document.getElementById("nextBtn").classList.add("show");
+
+            document.getElementById("finalMessage").scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }, 900);
+    }
+}
+
+const music = document.getElementById("music");
+const btn = document.getElementById("musicBtn");
+const MUSIC_START_TIME = 10;
+
+// Automatically try playing music when page opens
+window.addEventListener("load", async () => {
+    try {
+        music.currentTime = MUSIC_START_TIME;
+        await music.play();
+        btn.innerText = "⏸ Stop Music";
+    } catch (error) {
+        console.log("Autoplay blocked by browser.");
+        btn.innerText = "🎵 Play Music";
+    }
+});
+
+// Music button
+async function toggleMusic() {
+    try {
+        if (music.paused) {
+            if (music.currentTime < MUSIC_START_TIME) {
+                music.currentTime = MUSIC_START_TIME;
+            }
+
+            await music.play();
+            btn.innerText = "⏸ Stop Music";
+        } else {
+            music.pause();
+            btn.innerText = "🎵 Play Music";
+        }
+    } catch (error) {
+        console.error("Music error:", error);
+        btn.innerText = "🎵 Play Music";
+    }
+}
+
+music.addEventListener("play", () => {
+    btn.innerText = "⏸ Stop Music";
+});
+
+music.addEventListener("pause", () => {
+    btn.innerText = "🎵 Play Music";
+});
+
+// Automatically update button
+music.addEventListener("play", () => {
+    btn.innerText = "⏸ Stop Music";
+});
+
+music.addEventListener("pause", () => {
+    btn.innerText = "🎵 Play Music";
+});
+
+/* Floating hearts */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "❤️" : "💕";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 18) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 800);
+</script>
+
+</body>
+</html>

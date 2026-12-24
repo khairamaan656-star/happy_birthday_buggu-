@@ -1,0 +1,1039 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Baachaa ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe0eb, #fff2e8, #f4d8e9);
+    color: #74394f;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 30px 15px 60px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    color: #a33d68;
+    font-size: clamp(42px, 8vw, 75px);
+    margin: 30px 0 15px;
+}
+
+.subtitle {
+    font-size: 15px;
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 13px 25px;
+    background: #b94f79;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #913658;
+    transform: translateY(-3px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.music-button {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+    background: #ffffffdd;
+    color: #a33d68;
+    border: 1px solid #e8b4c8;
+}
+
+.countdown-box {
+    background: #ffffffbb;
+    padding: 25px 20px;
+    border-radius: 18px;
+    max-width: 450px;
+    margin: 35px auto;
+    box-shadow: 0 10px 30px #a64c7020;
+}
+
+.countdown-box h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #a33d68;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+#countdown {
+    font-size: 17px;
+    font-weight: 600;
+    color: #a33d68;
+    line-height: 2;
+}
+
+#lockedMessage {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #89566d;
+}
+
+#birthdayContent {
+    display: none;
+}
+
+#birthdayContent.show {
+    display: block;
+    animation: appear 1.5s ease;
+}
+
+/* Cake */
+
+.cake-area {
+    height: 310px;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    position: relative;
+    margin: 30px auto;
+}
+
+.cake {
+    width: 230px;
+    position: relative;
+    height: 210px;
+}
+
+.cake-base {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 230px;
+    height: 85px;
+    background: linear-gradient(#e99ab7, #c95f89);
+    border-radius: 12px 12px 20px 20px;
+    box-shadow: 0 12px 20px #a64c7030;
+}
+
+.cake-middle {
+    position: absolute;
+    bottom: 75px;
+    left: 15px;
+    width: 200px;
+    height: 65px;
+    background: linear-gradient(#fff0e5, #f6c5d5);
+    border-radius: 12px;
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 1s;
+}
+
+.cake-top {
+    position: absolute;
+    bottom: 130px;
+    left: 30px;
+    width: 170px;
+    height: 55px;
+    background: #f4b3ca;
+    border-radius: 12px 12px 8px 8px;
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 1s;
+}
+
+.cake.build .cake-middle,
+.cake.build .cake-top {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.icing {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    background: #fffaf3;
+    border-radius: 12px;
+}
+
+.candle {
+    position: absolute;
+    bottom: 182px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 42px;
+    background: repeating-linear-gradient(
+        45deg,
+        #fffaf3,
+        #fffaf3 5px,
+        #e78cac 5px,
+        #e78cac 10px
+    );
+    border-radius: 4px;
+    opacity: 0;
+    transition: 0.8s;
+}
+
+.cake.build .candle {
+    opacity: 1;
+}
+
+.flame {
+    position: absolute;
+    top: -19px;
+    left: 1px;
+    width: 10px;
+    height: 17px;
+    background: #ffbd45;
+    border-radius: 50%;
+    box-shadow: 0 0 18px #ffb52e;
+    animation: flicker 0.5s infinite alternate;
+}
+
+@keyframes flicker {
+    from { transform: scale(1); }
+    to { transform: scale(0.8) translateY(-2px); }
+}
+
+.candle.blown .flame {
+    display: none;
+}
+
+#cakeMessage {
+    color: #a33d68;
+    font-style: italic;
+    font-size: 16px;
+    margin: 20px auto;
+    padding: 0 10px;
+    line-height: 1.8;
+}
+
+/* Birthday letter */
+
+.birthday-message {
+    display: none;
+    background: #fffaf3;
+    border-radius: 20px;
+    padding: 30px 22px;
+    margin: 30px auto;
+    max-width: 650px;
+    box-shadow: 0 10px 30px #a64c7020;
+}
+
+.birthday-message.show {
+    display: block;
+    animation: letterReveal 1.5s ease forwards;
+}
+
+.birthday-message h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #a33d68;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.birthday-message p {
+    font-size: 14px;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px !important;
+    color: #a33d68;
+    margin-top: 20px;
+}
+
+/* Voice recorder */
+
+.voice-recorder {
+    display: none;
+    background: #fff0f5;
+    border: 1px solid #f1c5d5;
+    border-radius: 18px;
+    padding: 22px 15px;
+    margin: 25px auto 5px;
+}
+
+.voice-recorder.show {
+    display: block;
+    animation: appear 1s ease;
+}
+
+.voice-recorder h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 34px;
+    color: #a33d68;
+    margin-bottom: 12px;
+}
+
+.voice-recorder p {
+    margin: 10px 0;
+}
+
+#recordingStatus,
+#uploadStatus {
+    color: #89566d;
+    font-size: 13px;
+}
+
+#audioPreview {
+    width: 100%;
+    margin: 15px 0;
+}
+
+#replayButton {
+    display: none;
+}
+
+#replayButton.show {
+    display: inline-block;
+}
+
+/* Balloons */
+
+.balloon {
+    position: fixed;
+    bottom: -150px;
+    font-size: 45px;
+    animation: balloonUp 9s linear forwards;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes balloonUp {
+    to {
+        transform: translateY(-120vh) rotate(12deg);
+        opacity: 0;
+    }
+}
+
+/* Confetti */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 9px;
+    height: 15px;
+    animation: confettiFall 4s linear forwards;
+    z-index: 5;
+    pointer-events: none;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes letterReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 500px) {
+    .cake {
+        transform: scale(0.85);
+    }
+
+    .cake-area {
+        height: 280px;
+    }
+
+    .birthday-message h2 {
+        font-size: 34px;
+    }
+
+    .birthday-message {
+        padding: 25px 17px;
+    }
+
+    .birthday-message p {
+        font-size: 13px;
+    }
+
+    #countdown {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop preload="metadata">
+    <source src="./rabb wangu.mpeg" type="audio/mpeg">
+</audio>
+
+<button class="music-button" onclick="toggleMusic()" id="musicBtn">
+    🎵 Play Music
+</button>
+
+<div class="container">
+
+    <h1>For My Baachaa ❤️</h1>
+
+    <p class="subtitle">
+        A little surprise made with lots of love, just for you...
+    </p>
+
+    <div class="countdown-box" id="countdownBox">
+        <h2>Your Special Moment Is Coming ✨</h2>
+
+        <div id="countdown">Loading countdown...</div>
+
+        <p id="lockedMessage">
+            Your birthday surprise will unlock at midnight
+            on 1 January 2027. 💌
+        </p>
+    </div>
+
+    <div id="birthdayContent">
+
+        <h1>Happy Birthday, My Baachaa! 🎂❤️</h1>
+
+        <p class="subtitle">
+            Today is all about you.
+            You deserve all the happiness in the world. ❤️
+        </p>
+
+        <div class="cake-area">
+            <div class="cake" id="cake">
+                <div class="cake-base"></div>
+                <div class="cake-middle"></div>
+                <div class="cake-top">
+                    <div class="icing"></div>
+                </div>
+                <div class="candle" id="candle">
+                    <div class="flame"></div>
+                </div>
+            </div>
+        </div>
+
+        <p id="cakeMessage">
+            A little cake, made with lots of love for you! ❤️
+        </p>
+
+        <div class="birthday-message" id="birthdayMessage">
+
+            <h2>Happy Birthday, My Love! ❤️</h2>
+
+            <p>
+My sweetest Baachaa,
+
+Today is your day, and I wish I could fill the whole world with happiness just for you.
+
+Happy birthday GURVEER JASSAR 🫀🫂God bless u with alots of happiness,success ❤🌸
+thnks meri life ch aun lyi🥹
+thoda mera nl hona bhot khass aa mera lyi 😚🔐
+har ik moment jo me thode nl betya oh bhot special aa 🥹🤌
+I always wanted you to stay happy and successed 🫂
+chahe future ch kuch v hove i am always with you no matter what happens 🫠🤞♾️
+thoda mera nal hona bhot khass aa mera lyi 😚
+tusi oh reason ho jo hmesha menu khushi dinda 💕👀
+i never wanna lose u jassar saab ❤🥺
+enjoy your day jnnuu🌸😚
+love uu soo much mera nonaa baachee🐣🔐🫂
+miss uu soo muchh shonee🪬🔐🫂🌸🐣🖇
+
+Thank you for becoming such a beautiful part of my life. From our first Snapchat conversation to our late-night talks, every little memory has found a special place in my heart.
+
+I hope this new year of your life brings you success, peace, good health, endless smiles, and everything you have been dreaming of.
+
+Keep believing in yourself. Keep growing. Keep smiling.
+
+No matter how many birthdays come, I hope we continue making beautiful memories, understanding each other, and sharing little moments that mean the most.
+
+You are special, you are appreciated, and you deserve the very best.
+
+Happy Birthday, Mera Baachaa! 🎂❤️
+call kr leo🥺miss uhh soo muchh yrr te hope mera eh chota sa surprise thonu pasand ayu shonee🥹waiting for uhh jnnuu🥹♥️
+            </p>
+
+            <p class="signature">
+                With all my love, always ❤️
+            </p>
+
+            <!-- VOICE RECORDER -->
+
+            <div class="voice-recorder" id="voiceRecorder">
+
+                <h2>Leave Me a Voice Message 🎙️</h2>
+
+                <p>
+                    Record your wishes or review for me.
+                    I'd love to hear your voice! ❤️
+                </p>
+
+                <p id="recordingStatus">
+                    Ready to record your message.
+                </p>
+
+                <div>
+                    <button type="button" id="startRecording">
+                        🎙️ Start Recording
+                    </button>
+
+                    <button type="button" id="stopRecording" disabled>
+                        ⏹ Stop Recording
+                    </button>
+                </div>
+
+                <audio id="audioPreview" controls style="display:none;"></audio>
+
+                <button type="button" id="sendRecording" disabled>
+                    💌 Send My Voice Message
+                </button>
+
+                <p id="uploadStatus"></p>
+
+                <p style="font-size:11px;color:#89566d;">
+                    Your recording will be shared with the website owner.
+                    Please record only if you are comfortable sharing your voice.
+                </p>
+
+            </div>
+
+        </div>
+
+        <button id="replayButton" onclick="replaySurprise()">
+            Watch Your Surprise Again ❤️
+        </button>
+
+    </div>
+</div>
+
+<script>
+
+/* =====================================
+   COUNTDOWN - TEST MODE
+===================================== */
+
+// TEST MODE: unlock after 10 seconds
+const birthdayTime = Date.now() + 10000;
+
+// FOR REAL BIRTHDAY, replace the line above with:
+// const birthdayTime = Date.UTC(2026, 11, 31, 18, 30, 0);
+
+let surpriseStarted = false;
+let surpriseTimers = [];
+let countdownInterval;
+
+
+/* =====================================
+   COUNTDOWN
+===================================== */
+
+function updateCountdown() {
+
+    const difference = birthdayTime - Date.now();
+
+    const countdown = document.getElementById("countdown");
+    const birthdayContent = document.getElementById("birthdayContent");
+    const countdownBox = document.getElementById("countdownBox");
+
+    if (difference <= 0) {
+
+        countdownBox.style.display = "none";
+        birthdayContent.classList.add("show");
+
+        if (!surpriseStarted) {
+            surpriseStarted = true;
+            startSurprise();
+        }
+
+        clearInterval(countdownInterval);
+        return;
+    }
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
+
+    countdown.innerText =
+        days + " Days : " +
+        String(hours).padStart(2, "0") + " Hours : " +
+        String(minutes).padStart(2, "0") + " Minutes : " +
+        String(seconds).padStart(2, "0") + " Seconds";
+}
+
+updateCountdown();
+countdownInterval = setInterval(updateCountdown, 1000);
+
+
+/* =====================================
+   BIRTHDAY SURPRISE
+===================================== */
+
+function startSurprise() {
+
+    const cake = document.getElementById("cake");
+    const candle = document.getElementById("candle");
+    const message = document.getElementById("birthdayMessage");
+    const cakeMessage = document.getElementById("cakeMessage");
+    const replayButton = document.getElementById("replayButton");
+    const voiceRecorder = document.getElementById("voiceRecorder");
+
+    cake.classList.remove("build");
+    candle.classList.remove("blown");
+    message.classList.remove("show");
+    voiceRecorder.classList.remove("show");
+    replayButton.classList.remove("show");
+
+    // Cake builds
+    cake.classList.add("build");
+
+    cakeMessage.innerText =
+        "I made this little cake just for you, Baachaa! ❤️";
+
+    // Birthday wish
+    surpriseTimers.push(setTimeout(() => {
+        cakeMessage.innerText =
+            "Make a beautiful wish, my love! ✨";
+    }, 2500));
+
+    // Candle goes out
+    surpriseTimers.push(setTimeout(() => {
+
+        candle.classList.add("blown");
+
+        cakeMessage.innerText =
+            "May all your wishes come true! ❤️";
+
+        launchConfetti();
+        launchBalloons();
+
+    }, 5500));
+
+    // Letter and recorder appear
+    surpriseTimers.push(setTimeout(() => {
+
+        message.classList.add("show");
+        voiceRecorder.classList.add("show");
+        replayButton.classList.add("show");
+
+        cakeMessage.innerText =
+            "And now, a little message from my heart to yours... 💌";
+
+        message.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }, 8500));
+}
+
+
+/* =====================================
+   CONFETTI
+===================================== */
+
+function launchConfetti() {
+
+    for (let i = 0; i < 100; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.background = [
+            "#f4a6c1",
+            "#e6a1b9",
+            "#ffcc80",
+            "#c9a2d8",
+            "#ffffff"
+        ][Math.floor(Math.random() * 5)];
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 4) + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 6000);
+    }
+}
+
+
+/* =====================================
+   BALLOONS
+===================================== */
+
+function launchBalloons() {
+
+    for (let i = 0; i < 15; i++) {
+
+        const balloon = document.createElement("div");
+
+        balloon.className = "balloon";
+
+        balloon.innerText = [
+            "🎈",
+            "🎈",
+            "💗"
+        ][Math.floor(Math.random() * 3)];
+
+        balloon.style.left = Math.random() * 100 + "vw";
+        balloon.style.animationDelay = Math.random() * 3 + "s";
+
+        document.body.appendChild(balloon);
+
+        setTimeout(() => balloon.remove(), 13000);
+    }
+}
+
+
+/* =====================================
+   REPLAY
+===================================== */
+
+function replaySurprise() {
+
+    surpriseTimers.forEach(clearTimeout);
+    surpriseTimers = [];
+
+    document.querySelectorAll(".confetti, .balloon")
+        .forEach(element => element.remove());
+
+    document.getElementById("cake").classList.remove("build");
+    document.getElementById("candle").classList.remove("blown");
+    document.getElementById("birthdayMessage").classList.remove("show");
+    document.getElementById("voiceRecorder").classList.remove("show");
+    document.getElementById("replayButton").classList.remove("show");
+
+    document.getElementById("cakeMessage").innerText =
+        "A little cake, made with lots of love for you! ❤️";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    const replayTimer = setTimeout(startSurprise, 500);
+    surpriseTimers.push(replayTimer);
+}
+
+
+/* =====================================
+   MUSIC - START FROM 0:50
+===================================== */
+
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+const MUSIC_START_TIME = 10; // 0 minutes 10 seconds
+
+let musicPositionSet = false;
+
+music.addEventListener("loadedmetadata", () => {
+    if (!musicPositionSet) {
+        music.currentTime = MUSIC_START_TIME;
+        musicPositionSet = true;
+    }
+});
+
+async function startMusic() {
+
+    try {
+        if (music.readyState >= 1 && !musicPositionSet) {
+            music.currentTime = MUSIC_START_TIME;
+            musicPositionSet = true;
+        }
+
+        await music.play();
+
+    } catch (error) {
+        console.log("Browser requires a user click to play music:", error);
+        musicBtn.innerText = "🎵 Play Music";
+    }
+}
+
+window.addEventListener("load", startMusic);
+
+async function toggleMusic() {
+
+    if (music.paused) {
+
+        try {
+
+            if (!musicPositionSet || music.currentTime < MUSIC_START_TIME ||
+                (Number.isFinite(music.duration) && music.currentTime >= music.duration)) {
+
+                if (music.readyState >= 1) {
+                    music.currentTime = MUSIC_START_TIME;
+                    musicPositionSet = true;
+                }
+            }
+
+            await music.play();
+
+        } catch (error) {
+            console.log("Music playback error:", error);
+            musicBtn.innerText = "🎵 Play Music";
+        }
+
+    } else {
+        music.pause();
+    }
+}
+
+music.addEventListener("play", () => {
+    musicBtn.innerText = "⏸ Pause Music";
+});
+
+music.addEventListener("pause", () => {
+    musicBtn.innerText = "🎵 Play Music";
+});
+
+
+/* =====================================
+   VOICE RECORDER
+===================================== */
+
+let mediaRecorder = null;
+let audioChunks = [];
+let recordedBlob = null;
+let audioStream = null;
+let previewUrl = null;
+
+const startBtn = document.getElementById("startRecording");
+const stopBtn = document.getElementById("stopRecording");
+const sendBtn = document.getElementById("sendRecording");
+const preview = document.getElementById("audioPreview");
+const recordingStatus = document.getElementById("recordingStatus");
+const uploadStatus = document.getElementById("uploadStatus");
+
+
+/* START RECORDING */
+
+startBtn.addEventListener("click", async () => {
+
+    try {
+
+        if (!navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia ||
+            !window.MediaRecorder) {
+            throw new Error("Recording is not supported by this browser.");
+        }
+
+        audioStream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        let mimeType = "";
+
+        if (MediaRecorder.isTypeSupported("audio/webm")) {
+            mimeType = "audio/webm";
+        } else if (MediaRecorder.isTypeSupported("audio/mp4")) {
+            mimeType = "audio/mp4";
+        }
+
+        mediaRecorder = new MediaRecorder(
+            audioStream,
+            mimeType ? { mimeType } : {}
+        );
+
+        audioChunks = [];
+        recordedBlob = null;
+
+        sendBtn.disabled = true;
+        preview.style.display = "none";
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+
+        mediaRecorder.ondataavailable = event => {
+            if (event.data && event.data.size > 0) {
+                audioChunks.push(event.data);
+            }
+        };
+
+        mediaRecorder.onstop = () => {
+
+            recordedBlob = new Blob(audioChunks, {
+                type: mediaRecorder.mimeType || "audio/webm"
+            });
+
+            if (recordedBlob.size === 0) {
+                recordingStatus.innerText = "No audio was recorded. Please try again.";
+                sendBtn.disabled = true;
+            } else {
+
+                previewUrl = URL.createObjectURL(recordedBlob);
+
+                preview.src = previewUrl;
+                preview.style.display = "block";
+
+                sendBtn.disabled = false;
+
+                recordingStatus.innerText =
+                    "Recording complete! Listen before sharing. ❤️";
+            }
+
+            if (audioStream) {
+                audioStream.getTracks().forEach(track => track.stop());
+                audioStream = null;
+            }
+        };
+
+        mediaRecorder.start();
+
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+
+        recordingStatus.innerText = "🔴 Recording...";
+
+    } catch (error) {
+
+        console.error(error);
+
+        recordingStatus.innerText =
+            error.message || "Microphone permission is required to record.";
+
+        if (audioStream) {
+            audioStream.getTracks().forEach(track => track.stop());
+            audioStream = null;
+        }
+
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+    }
+});
+
+
+/* STOP RECORDING */
+
+stopBtn.addEventListener("click", () => {
+
+    if (mediaRecorder && mediaRecorder.state === "recording") {
+
+        mediaRecorder.stop();
+
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+    }
+});
+
+
+
+/* =====================================
+   SHARE VOICE RECORDING THROUGH PHONE
+===================================== */
+
+sendBtn.addEventListener("click", async () => {
+
+    if (!recordedBlob) {
+        uploadStatus.innerText = "Please record a message first.";
+        return;
+    }
+
+    const extension = recordedBlob.type.includes("mp4")
+        ? "mp4"
+        : recordedBlob.type.includes("ogg")
+        ? "ogg"
+        : "webm";
+
+    const file = new File(
+        [recordedBlob],
+        "Birthday-Voice-Message." + extension,
+        { type: recordedBlob.type }
+    );
+
+    const message = "I recorded a special voice message for you! ❤️";
+
+    // Check whether the browser supports sharing files
+    if (
+        navigator.share &&
+        navigator.canShare &&
+        navigator.canShare({ files: [file] })
+    ) {
+
+        try {
+
+            await navigator.share({
+                files: [file],
+                title: "Birthday Voice Message ❤️",
+                text: message
+            });
+
+            uploadStatus.innerText =
+                "Share menu opened! Select WhatsApp and send your recording. ❤️";
+
+        } catch (error) {
+
+            if (error.name === "AbortError") {
+                uploadStatus.innerText =
+                    "Sharing cancelled. You can try again.";
+            } else {
+                uploadStatus.innerText =
+                    "Unable to share. Please try another browser.";
+                console.error(error);
+            }
+        }
+
+    } else {
+
+        uploadStatus.innerText =
+            "Your browser does not support audio sharing. Please try Chrome on your phone.";
+    }
+
+});
+
+
+</script>
+
+</body>
+</html>
